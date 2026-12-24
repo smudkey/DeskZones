@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>DeskZones</RootNamespace>
+    <AssemblyName>DeskZones</AssemblyName>
+    <Product>DeskZones</Product>
+    <Version>1.4.36</Version>
+    <Authors>smudkey</Authors>
+    <ApplicationIcon>DeskZones.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Nullable>enable</Nullable>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <SatelliteResourceLanguages>zh-Hans;zh-Hant;en</SatelliteResourceLanguages>
+    <EnableCompressionInSingleFile>$(SelfContained)</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(DeskZonesChecks)' == 'true'">
+    <DefineConstants>$(DefineConstants);DESKZONES_CHECKS</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(DeskZonesChecks)' != 'true'">
+    <Compile Remove="*Checks.cs;*Test.cs;FlowCheck.cs;ReviewViews.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Windows 11 WM_POINTER avoids the legacy WISP tablet worker on mouse capture release. -->
+    <RuntimeHostConfigurationOption Include="Switch.System.Windows.Input.Stylus.EnablePointerSupport" Value="true" />
+    <Resource Include="*.jpg" />
+    <Resource Include="DeskZones.ico" />
+    <EmbeddedResource Include="zh-TW.json" LogicalName="DeskZones.zh-TW.json" WithCulture="false"/>
+    <EmbeddedResource Include="en.json" LogicalName="DeskZones.en.json" WithCulture="false"/>
+    <EmbeddedResource Include="initials.bin" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16"/>
+  </ItemGroup>
+  <!-- Link only the Windows projection used for PDF preview. Never trim WPF or the app. -->
+  <Target Name="ReducePdfProjection" AfterTargets="PrepareForBundle"
+          Condition="'$(PublishSingleFile)' == 'true' and '$(FullWindowsSdk)' != 'true'">
+    <PropertyGroup>
+      <PdfOutput>$(IntermediateOutputPath)pdf</PdfOutput>
+      <Linker>$([System.IO.Path]::GetDirectoryName('$(ILLinkTasksAssembly)'))\illink.dll</Linker>
+    </PropertyGroup>
+    <ItemGroup>
+      <SdkProjection Include="@(FilesToBundle)" Condition="'%(FilesToBundle.RelativePath)' == 'Microsoft.Windows.SDK.NET.dll'" />
+    </ItemGroup>
+    <Error Condition="'@(SdkProjection->Count())' != '1'" Text="Expected one Windows SDK projection." />
+    <Exec Command="&quot;$(NetCoreRoot)dotnet.exe&quot; &quot;$(Linker)&quot; --deterministic --trim-mode skip --action skip --action link Microsoft.Windows.SDK.NET --disable-opt unusedinterfaces --disable-opt unreachablebodies --disable-opt unusedtypechecks -d &quot;$(NetCoreRoot)shared\Microsoft.NETCore.App\$(BundledNETCoreAppPackageVersion)&quot; -d &quot;$(TargetDir).&quot; -x PdfProjection.xml -out &quot;$(PdfOutput)&quot;" />
+    <ItemGroup>
+      <FilesToBundle Remove="@(SdkProjection)" />
+      <FilesToBundle Include="$(PdfOutput)\Microsoft.Windows.SDK.NET.dll" RelativePath="Microsoft.Windows.SDK.NET.dll" />
+    </ItemGroup>
+  </Target>
+</Project>

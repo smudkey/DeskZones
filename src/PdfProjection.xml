@@ -1,0 +1,14 @@
+<linker>
+  <assembly fullname="Microsoft.Windows.SDK.NET">
+    <type fullname="Windows.Data.Pdf.*" preserve="all" />
+    <type fullname="Windows.Storage.Streams.*" preserve="all" />
+    <type fullname="Windows.Foundation.*" preserve="all" />
+    <type fullname="ABI.Windows.Data.Pdf.*" preserve="all" />
+    <type fullname="ABI.Windows.Storage.Streams.*" preserve="all" />
+    <type fullname="ABI.Windows.Foundation.*" preserve="all" />
+    <type fullname="WinRT.Microsoft_Windows_SDK_NETVtableClasses.*" preserve="all" />
+    <type fullname="ABI.System.*" preserve="all" />
+    <type fullname="System.IO.*" preserve="all" />
+    <type fullname="System.WindowsRuntimeSystemExtensions*" preserve="all" />
+  </assembly>
+</linker>
