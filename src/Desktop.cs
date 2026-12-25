@@ -28,8 +28,9 @@ sealed partial class Desktop : Window
     double H => shell?.Height ?? (floating ? surface.Height : board.ActualHeight);
 
     readonly Grid content = new();
-    public Desktop(Paths p, bool demo, bool shot, bool repaired=false)
+    public Desktop(Paths p, bool demo, bool shot, bool repaired=false, bool atLogin=false)
     {
+        if (atLogin) ShowActivated=false;
         originalsPaused=repaired;
         iconHeartbeat.Tick+=(_,_)=>CheckIconHealth();
         iconLease.Revealed=()=>Dispatcher.InvokeAsync(()=>{
@@ -92,14 +93,23 @@ sealed partial class Desktop : Window
                     store.Snapshot(layout); layout.ManualPosition = false;
                 }
                 SetupHost(); Tray(); StartQuickKeys(); StartDateRefresh(); Microsoft.Win32.SystemEvents.UserPreferenceChanged += WallpaperChanged; Microsoft.Win32.SystemEvents.DisplaySettingsChanged += DisplayChanged;
+                if (atLogin) Hide();
                 Fit(); ready = true;
                 await Task.Run(archive.Recover); await Reload();
+                if (atLogin)
+                {
+                    // Explorer may still be creating its desktop when Windows signs in.
+                    for (int i=0; i<20 && !exiting && !IsVisible && prefs.AutoCollect && ShellLayer.FindDesktop()==0; i++)
+                        await Task.Delay(500);
+                    if (exiting) return;
+                    if (!IsVisible && !floating && prefs.AutoCollect) Embed();
+                }
 #if DESKZONES_CHECKS
                 if (shot) { await RunCheck(); ExitApp(); return; }
 #endif
                 bool firstLaunch=!prefs.Started;
                 if (firstLaunch) { prefs.Started=true; Save(); }
-                if (!demo && prefs.AutoCollect || prefs.StartOnDesktop || Environment.GetCommandLineArgs().Contains("--desktop")) Embed();
+                if (!atLogin && (!demo && prefs.AutoCollect || prefs.StartOnDesktop || Environment.GetCommandLineArgs().Contains("--desktop"))) Embed();
                 ShellMenuHost.Warm();
                 if(repaired) Flash(L("发现上次未释放的图标，本次暂停自动收纳。请检查桌面。"));
                 else if (firstLaunch) Flash(Embedded ? L("已嵌入桌面。托盘菜单可设置保留图标或退出还原。") : L("分区不会移动文件。点击「嵌入桌面」放到 Windows 桌面，双击托盘图标可收回。"));

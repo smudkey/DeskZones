@@ -236,7 +236,7 @@ sealed partial class Desktop
             nav.Children.Add(rail); nav.Children.Add(marker);
             if (animate) Motion.SlideMarker(marker,(oldIndex-index)*48);
             var aside = new DockPanel { Margin = new(12,16,12,12) };
-            var version = T("v1.4.38", 12, Palette.Muted);
+            var version = T("v1.4.39", 12, Palette.Muted);
             var legend = Sides(T(L("当前布局"),13,Palette.Muted,true),version);
             legend.Margin=new(1,0,1,7);
             var map=app.LayoutMap(new("",default,app.layout,[],0,0,false),mini:true);
@@ -417,6 +417,7 @@ sealed partial class Desktop
             language.Click += (_,_) => Menu(language,DeskZones.Language.Choices.Select(choice => ((choice.Code == prefs.Language ? "✓  " : "") + choice.Label,
                 (Action)(() => { SetLanguage(choice.Code); hub.Refresh(choice.Label, true); }))).ToArray());
             Item("\uE774", L("语言 / Language"), L("更改界面语言，无需重新启动。"),language);
+            StartupOption(hub,Item);
             Toggle("\uE768",L("界面动画"),Motion.SystemEnabled ?
                 L("窗口、切页和分区展开时使用短动画。遵循 Windows 动画设置。") :
                 L("当前系统未启用动画。Windows 恢复动画后，此设置生效。"),
@@ -444,7 +445,7 @@ sealed partial class Desktop
                 { if (Embedded) Reveal(); Detach(); })));
             Section(L("关于 DeskZones"));
             var logo = WindowDesign.Mark(42); logo.Margin=new(0,0,14,0);
-            var identity = Col(T(L("DeskZones") + "   v1.4.38",16,Ink,true), T(F("开发者：{0}", "Dong Kuifeng"),14,Ink), T("© 2026 Dong Kuifeng   ·   Windows 11 x64",13,Secondary));
+            var identity = Col(T(L("DeskZones") + "   v1.4.39",16,Ink,true), T(F("开发者：{0}", "Dong Kuifeng"),14,Ink), T("© 2026 Dong Kuifeng   ·   Windows 11 x64",13,Secondary));
             var actions = new WrapPanel { HorizontalAlignment=HorizontalAlignment.Right, VerticalAlignment=VerticalAlignment.Center };
             actions.Children.Add(Child(L("许可与声明"),()=>LicenseCenter.Show(d)));
             actions.Children.Add(Btn(L("使用方式"), () => hub.Leave(Welcome)));

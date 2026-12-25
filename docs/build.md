@@ -40,6 +40,7 @@ foreach ($case in '--self-test','--check-licenses','--check-note-save','--check-
 
 - `--self-test`：数据库、规则、文件冲突、取消与恢复。
 - `--check-licenses`：首次启动前的拒绝、接受、协议变更提示、三种语言、离线许可原文与设置入口。
+- `--check-startup`：模拟登录、托盘恢复、开关和路径更新。使用临时测试键与样例文件，不注册真实 Windows 启动项。
 - `--check-gallery`：生成本仓库的九张演示图。只选用明确命名的 PNG，检查内容和元数据，不要复制整个样例目录。
 - `--check-icons`、`--check-recovery`：图标显示互斥、暂停、守护与异常恢复。
 - `--check-loose`、`--check-mapped-drop`、`--check-zone-delete`：新增文件、跨目录拖放、删除分区。

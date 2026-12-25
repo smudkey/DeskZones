@@ -21,6 +21,7 @@ sealed partial class Desktop
         ["--check-zone-links"] = d => d.ZoneLinkChecks(),
         ["--check-zone-delete"] = d => d.ZoneDeleteChecks(),
         ["--check-settings"] = d => d.SettingsChecks(),
+        ["--check-startup"] = d => d.StartupChecks(),
         ["--check-licenses"] = d => d.LicenseChecks(),
         ["--check-recovery"] = d => d.RecoveryChecks(),
         ["--check-recycle"] = d => d.RecycleChecks(),

@@ -7,7 +7,7 @@ using System.Runtime.InteropServices;
 [assembly:System.Reflection.AssemblyProduct("DeskZones")]
 [assembly:System.Reflection.AssemblyCompany("Dong Kuifeng")]
 [assembly:System.Reflection.AssemblyCopyright("Copyright © 2026 Dong Kuifeng")]
-[assembly:System.Reflection.AssemblyVersion("1.4.38.0")]
+[assembly:System.Reflection.AssemblyVersion("1.4.39.0")]
 namespace DeskZones
 {
     internal static class RecoveryTool
