@@ -2,7 +2,7 @@
 
 DeskZones 最终用户许可协议 · 1.0
 
-版权所有 © 2026 smudkey。保留所有权利。
+版权所有 © 2026 Dong Kuifeng。保留所有权利。
 
 1. 个人使用
 你可以为个人非商业目的在自己的 Windows 设备上安装、使用和备份本软件。个人学习和研究可按 LICENSE 私下修改和编译源码。软件以许可方式提供，作者保留原始代码、文档和美术资源的权利。你自己的文件和记录仍属于你。
@@ -26,7 +26,7 @@ DeskZones 最终用户许可协议 · 1.0
 
 DeskZones 終端使用者授權合約 · 1.0
 
-版權所有 © 2026 smudkey。保留所有權利。
+版權所有 © 2026 Dong Kuifeng。保留所有權利。
 
 1. 個人使用
 你可以為個人非商業目的在自己的 Windows 裝置上安裝、使用及備份本軟體。個人學習及研究可按 LICENSE 私下修改和編譯原始碼。軟體以授權方式提供，作者保留原始程式碼、文件及美術資源的權利。你自己的檔案和記錄仍屬於你。
@@ -50,7 +50,7 @@ DeskZones 終端使用者授權合約 · 1.0
 
 DeskZones End User License Agreement · 1.0
 
-Copyright © 2026 smudkey. All rights reserved.
+Copyright © 2026 Dong Kuifeng. All rights reserved.
 
 1. Personal use
 You may install, use and back up the software on your Windows devices for personal, non-commercial purposes. You may privately modify and build the source for personal study and research under LICENSE. The software is licensed, not sold. The author retains rights in the original code, documentation and artwork. Your own files and records remain yours.

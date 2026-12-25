@@ -67,7 +67,7 @@ sealed partial class Desktop
         foreach(var (index,label) in new[]{"个人使用","個人使用","Personal use"}.Index())
         {
             langs.SelectedIndex=index;
-            Check(body.Text.Contains(label) && body.Text.Contains("Windows SDK") && body.Text.Contains("smudkey"),label);
+            Check(body.Text.Contains(label) && body.Text.Contains("Windows SDK") && body.Text.Contains("© 2026 Dong Kuifeng"),label);
         }
         langs.SelectedIndex=0;
         for(int i=1;i<docs.Items.Count;i++)

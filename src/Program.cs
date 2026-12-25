@@ -43,7 +43,7 @@ static class Program
         if (!first)
         {
             if (EventWaitHandle.TryOpenExisting(showPanel, out var ev)) { using (ev) ev.Set(); }
-            else MessageBox.Show("旧版本正在运行。请先从系统托盘退出旧版本，再启动 DeskZones。原有布局和归档记录会保留。", "DeskZones 1.4.37");
+            else MessageBox.Show("旧版本正在运行。请先从系统托盘退出旧版本，再启动 DeskZones。原有布局和归档记录会保留。", "DeskZones 1.4.38");
             return;
         }
         try

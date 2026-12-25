@@ -63,7 +63,7 @@ static class LicenseCenter
             BorderBrush=B(Palette.Line), Foreground=B(Palette.Ink)
         };
         d.Body.Children.Add(text);
-        d.Status.Text = "© 2026 smudkey";
+        d.Status.Text = "© 2026 Dong Kuifeng";
         var files = new[] { Agreement, Notices, "LICENSE" }.Concat(typeof(LicenseCenter).Assembly
             .GetManifestResourceNames().Where(n=>n.StartsWith(Prefix,StringComparison.Ordinal) && n.EndsWith(".txt"))
             .Select(n=>n[Prefix.Length..]).Order(StringComparer.Ordinal)).ToArray();

@@ -236,7 +236,7 @@ sealed partial class Desktop
             nav.Children.Add(rail); nav.Children.Add(marker);
             if (animate) Motion.SlideMarker(marker,(oldIndex-index)*48);
             var aside = new DockPanel { Margin = new(12,16,12,12) };
-            var version = T("v1.4.37", 12, Palette.Muted);
+            var version = T("v1.4.38", 12, Palette.Muted);
             var legend = Sides(T(L("当前布局"),13,Palette.Muted,true),version);
             legend.Margin=new(1,0,1,7);
             var map=app.LayoutMap(new("",default,app.layout,[],0,0,false),mini:true);
@@ -444,7 +444,7 @@ sealed partial class Desktop
                 { if (Embedded) Reveal(); Detach(); })));
             Section(L("关于 DeskZones"));
             var logo = WindowDesign.Mark(42); logo.Margin=new(0,0,14,0);
-            var identity = Col(T(L("DeskZones") + "   v1.4.37",16,Ink,true), T(F("开发者：{0}", "smudkey"),14,Ink), T("© 2026 smudkey   ·   Windows 11 x64",13,Secondary));
+            var identity = Col(T(L("DeskZones") + "   v1.4.38",16,Ink,true), T(F("开发者：{0}", "Dong Kuifeng"),14,Ink), T("© 2026 Dong Kuifeng   ·   Windows 11 x64",13,Secondary));
             var actions = new WrapPanel { HorizontalAlignment=HorizontalAlignment.Right, VerticalAlignment=VerticalAlignment.Center };
             actions.Children.Add(Child(L("许可与声明"),()=>LicenseCenter.Show(d)));
             actions.Children.Add(Btn(L("使用方式"), () => hub.Leave(Welcome)));

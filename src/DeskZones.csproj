@@ -7,9 +7,9 @@
     <RootNamespace>DeskZones</RootNamespace>
     <AssemblyName>DeskZones</AssemblyName>
     <Product>DeskZones</Product>
-    <Version>1.4.37</Version>
-    <Authors>smudkey</Authors>
-    <Copyright>Copyright © 2026 smudkey</Copyright>
+    <Version>1.4.38</Version>
+    <Authors>Dong Kuifeng</Authors>
+    <Copyright>Copyright © 2026 Dong Kuifeng</Copyright>
     <PublishTrimmed>false</PublishTrimmed>
     <ApplicationIcon>DeskZones.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>

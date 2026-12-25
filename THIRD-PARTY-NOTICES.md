@@ -1,6 +1,6 @@
 # 第三方组件与许可 / Third-party notices
 
-DeskZones v1.4.37 · Windows x64
+DeskZones v1.4.38 · Windows x64
 
 下列组件由各自权利人按原条款授权。DeskZones 对自身代码的非商业许可不改变第三方授予的权利。完整许可随包附于 licenses/，也可在「设置 → 通用 → 关于 DeskZones → 许可与声明」离线查看。
 

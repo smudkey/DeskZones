@@ -2,7 +2,7 @@
 
 Windows 11 桌面分区工具。把常用应用、文件夹、日历和待办放在桌面两侧，让中间留给壁纸。**拖进普通分区只改变显示位置**，需要整理磁盘文件时再预览并确认归档。
 
-**v1.4.37** · Windows 11 x64 · WPF / .NET 10 · 简体中文 / 繁體中文 / English
+**v1.4.38** · 开发者：Dong Kuifeng · Windows 11 x64 · WPF / .NET 10 · 简体中文 / 繁體中文 / English
 
 [下载 Windows 版](https://github.com/smudkey/DeskZones/releases/latest) · [用户协议](EULA.md) · [第三方声明](THIRD-PARTY-NOTICES.md)
 

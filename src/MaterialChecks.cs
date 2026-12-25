@@ -76,7 +76,7 @@ sealed partial class Desktop
         var settings = await Modal(Settings);
         Check(Pick(settings,"选择分区").Items.Count == layout.Zones.Count, "program settings reach every zone");
         Click(settings,"通用"); await Task.Delay(160);
-        Check(Descendants<TextBlock>(settings).Any(t => t.Text == "开发者：smudkey"), "developer credit in General");
+        Check(Descendants<TextBlock>(settings).Any(t => t.Text == "开发者：Dong Kuifeng"), "developer credit in General");
         Capture((FrameworkElement)settings.Content,"program-settings");
         var language=await OpenMenu(()=>Click(settings,"简体中文"),"language-menu");
         var en=language.Items.OfType<MenuItem>().Single(i=>Name(i)=="English");
