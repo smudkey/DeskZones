@@ -19,6 +19,7 @@
 *.zip
 *.db*
 *.sqlite*
+!licenses/Microsoft.Data.Sqlite-MIT.txt
 .env*
 *.pfx
 *.p12

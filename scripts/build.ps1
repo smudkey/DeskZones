@@ -24,5 +24,11 @@ $recovery = Join-Path $out 'DeskZones-Recover.exe'
 if ($LASTEXITCODE -ne 0) { throw 'Recovery tool build failed' }
 $test = Start-Process -FilePath $recovery -ArgumentList '--self-test' -WindowStyle Hidden -PassThru -Wait
 if ($test.ExitCode -ne 0) { throw 'Recovery tool self-test failed' }
-Copy-Item -LiteralPath (Join-Path $root 'licenses') -Destination $out -Recurse -Force
+foreach ($file in 'LICENSE','EULA.md','THIRD-PARTY-NOTICES.md') {
+    if (!(Test-Path -LiteralPath (Join-Path $out $file))) { throw "Missing $file" }
+}
+foreach ($file in Get-ChildItem (Join-Path $root 'licenses') -Filter '*.txt') {
+    $copy = Join-Path $out "licenses\$($file.Name)"
+    if ((Get-FileHash $file.FullName).Hash -ne (Get-FileHash $copy).Hash) { throw "License mismatch: $copy" }
+}
 Write-Output "DeskZones: $out"

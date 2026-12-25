@@ -20,7 +20,9 @@ Windows 11 x64、PowerShell、[.NET 10 SDK x64](https://dotnet.microsoft.com/dow
 | lite | `artifacts/lite/` | 需要 .NET 10 Windows Desktop Runtime x64 |
 | checks | `artifacts/checks/` | 测试开关与演示渲染；需要桌面运行库 |
 
-两种正式构建都生成 `DeskZones.exe`、独立的 `DeskZones-Recover.exe` 和第三方许可目录，并对恢复工具执行自检。发布时只裁剪用于 PDF 预览的 Windows SDK 投影，可能出现 ILLink 分析警告；WPF 主程序和框架不参与裁剪。要保留完整投影，可在发布命令中添加 `-p:FullWindowsSdk=true`。
+两种正式构建都生成 `DeskZones.exe`、独立的 `DeskZones-Recover.exe`、LICENSE、EULA.md、THIRD-PARTY-NOTICES.md 和 licenses 目录，并执行恢复工具自检。主程序还内嵌这些许可文本，以便离线查阅。自 v1.4.37 起不再裁剪 Windows SDK 投影或运行库。单文件压缩仅改变存储方式，解包后的 Microsoft.Windows.SDK.NET.dll 和 WinRT.Runtime.dll 应与原始 NuGet 文件逐字节一致。
+
+两种正式版构建完成后，可用 Python 3.10+ 执行 `python scripts/verify_release.py`，校验 SDK 两个程序集及随包声明。默认从 NUGET_PACKAGES 或用户目录下的 .nuget/packages 读取还原的组件。升级 Windows SDK 时须同步核对固定的版本、第三方声明和[微软再分发清单](https://learn.microsoft.com/en-us/legal/windows-sdk/redist#microsoftwindowssdknetref)。
 
 ## 隔离运行
 
@@ -28,7 +30,7 @@ Windows 11 x64、PowerShell、[.NET 10 SDK x64](https://dotnet.microsoft.com/dow
 
 ```powershell
 $exe = Resolve-Path .\artifacts\checks\DeskZones.exe
-foreach ($case in '--self-test','--check-note-save','--check-icons','--check-gallery') {
+foreach ($case in '--self-test','--check-licenses','--check-note-save','--check-icons','--check-gallery') {
     $job = Start-Process -FilePath $exe.Path -ArgumentList $case -WindowStyle Hidden -Wait -PassThru
     if ($job.ExitCode -ne 0) { throw "Failed: $case" }
 }
@@ -37,6 +39,7 @@ foreach ($case in '--self-test','--check-note-save','--check-icons','--check-gal
 每次运行生成独立的 `Sandbox-*` 目录，检查其中的结果文件和可能存在的 `error.txt`。部分原生窗口检查会短暂挂接演示分区。正式发布版不包含这些检查入口。
 
 - `--self-test`：数据库、规则、文件冲突、取消与恢复。
+- `--check-licenses`：首次启动前的拒绝、接受、协议变更提示、三种语言、离线许可原文与设置入口。
 - `--check-gallery`：生成本仓库的九张演示图。只选用明确命名的 PNG，检查内容和元数据，不要复制整个样例目录。
 - `--check-icons`、`--check-recovery`：图标显示互斥、暂停、守护与异常恢复。
 - `--check-loose`、`--check-mapped-drop`、`--check-zone-delete`：新增文件、跨目录拖放、删除分区。

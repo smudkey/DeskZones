@@ -7,8 +7,10 @@
     <RootNamespace>DeskZones</RootNamespace>
     <AssemblyName>DeskZones</AssemblyName>
     <Product>DeskZones</Product>
-    <Version>1.4.36</Version>
+    <Version>1.4.37</Version>
     <Authors>smudkey</Authors>
+    <Copyright>Copyright © 2026 smudkey</Copyright>
+    <PublishTrimmed>false</PublishTrimmed>
     <ApplicationIcon>DeskZones.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Nullable>enable</Nullable>
@@ -38,21 +40,10 @@
     <EmbeddedResource Include="initials.bin" />
     <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16"/>
   </ItemGroup>
-  <!-- Link only the Windows projection used for PDF preview. Never trim WPF or the app. -->
-  <Target Name="ReducePdfProjection" AfterTargets="PrepareForBundle"
-          Condition="'$(PublishSingleFile)' == 'true' and '$(FullWindowsSdk)' != 'true'">
-    <PropertyGroup>
-      <PdfOutput>$(IntermediateOutputPath)pdf</PdfOutput>
-      <Linker>$([System.IO.Path]::GetDirectoryName('$(ILLinkTasksAssembly)'))\illink.dll</Linker>
-    </PropertyGroup>
-    <ItemGroup>
-      <SdkProjection Include="@(FilesToBundle)" Condition="'%(FilesToBundle.RelativePath)' == 'Microsoft.Windows.SDK.NET.dll'" />
-    </ItemGroup>
-    <Error Condition="'@(SdkProjection->Count())' != '1'" Text="Expected one Windows SDK projection." />
-    <Exec Command="&quot;$(NetCoreRoot)dotnet.exe&quot; &quot;$(Linker)&quot; --deterministic --trim-mode skip --action skip --action link Microsoft.Windows.SDK.NET --disable-opt unusedinterfaces --disable-opt unreachablebodies --disable-opt unusedtypechecks -d &quot;$(NetCoreRoot)shared\Microsoft.NETCore.App\$(BundledNETCoreAppPackageVersion)&quot; -d &quot;$(TargetDir).&quot; -x PdfProjection.xml -out &quot;$(PdfOutput)&quot;" />
-    <ItemGroup>
-      <FilesToBundle Remove="@(SdkProjection)" />
-      <FilesToBundle Include="$(PdfOutput)\Microsoft.Windows.SDK.NET.dll" RelativePath="Microsoft.Windows.SDK.NET.dll" />
-    </ItemGroup>
-  </Target>
+  <ItemGroup>
+    <LegalText Include="../LICENSE;../EULA.md;../THIRD-PARTY-NOTICES.md;../licenses/*.txt" />
+    <EmbeddedResource Include="@(LegalText)" LogicalName="DeskZones.Legal.%(Filename)%(Extension)" WithCulture="false" />
+    <Content Include="../LICENSE;../EULA.md;../THIRD-PARTY-NOTICES.md" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="../licenses/*.txt" Link="licenses/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
 </Project>

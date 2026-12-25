@@ -2,7 +2,11 @@
 
 Windows 11 桌面分区工具。把常用应用、文件夹、日历和待办放在桌面两侧，让中间留给壁纸。**拖进普通分区只改变显示位置**，需要整理磁盘文件时再预览并确认归档。
 
-**v1.4.36** · Windows 11 x64 · WPF / .NET 10 · 简体中文 / 繁體中文 / English
+**v1.4.37** · Windows 11 x64 · WPF / .NET 10 · 简体中文 / 繁體中文 / English
+
+[下载 Windows 版](https://github.com/smudkey/DeskZones/releases/latest) · [用户协议](EULA.md) · [第三方声明](THIRD-PARTY-NOTICES.md)
+
+个人非商业使用免费。企业或组织部署、商业使用、重新打包和分发需要事先取得书面许可。
 
 [使用手册](docs/guide.md) · [主题与界面图集](docs/gallery.md) · [构建与测试](docs/build.md) · [隐私与图标恢复](docs/recovery.md)
 
@@ -33,6 +37,8 @@ Windows 11 桌面分区工具。把常用应用、文件夹、日历和待办放
 
 ## 运行
 
+在 [Releases](https://github.com/smudkey/DeskZones/releases/latest) 下载一个 ZIP 并完整解压。选 **portable-with-dotnet** 可直接运行，**lite-requires-dotnet10** 需要 .NET 10 Windows 桌面运行库。首次运行请阅读用户协议。使用源码构建请按以下步骤操作。
+
 在 Windows 11 x64 安装 [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)，从仓库根目录执行：
 
 ```powershell
@@ -53,4 +59,8 @@ Windows 11 桌面分区工具。把常用应用、文件夹、日历和待办放
 | [docs](docs) | 用户手册、图集、维护与构建说明 |
 | [licenses](licenses) | 第三方组件的许可与声明 |
 
-第三方许可仅适用于各自组件。此仓库未给项目本身另行指定开源许可证。
+## 使用与授权
+
+本项目采用[源码可见许可](LICENSE)，不是 OSI 开源许可证。可为个人非商业学习与研究查看和私下修改源码。使用软件请阅读[最终用户许可协议](EULA.md)。[第三方组件](THIRD-PARTY-NOTICES.md)各自的授权不受影响。
+
+商业授权可通过 [GitHub Issues](https://github.com/smudkey/DeskZones/issues) 咨询。请勿在公开页面提交个人联系方式、内部文件或商业机密。

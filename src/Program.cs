@@ -43,7 +43,7 @@ static class Program
         if (!first)
         {
             if (EventWaitHandle.TryOpenExisting(showPanel, out var ev)) { using (ev) ev.Set(); }
-            else MessageBox.Show("旧版本正在运行。请先从系统托盘退出旧版本，再启动 DeskZones。原有布局和归档记录会保留。", "DeskZones 1.4.36");
+            else MessageBox.Show("旧版本正在运行。请先从系统托盘退出旧版本，再启动 DeskZones。原有布局和归档记录会保留。", "DeskZones 1.4.37");
             return;
         }
         try
@@ -52,9 +52,15 @@ static class Program
 #if DESKZONES_CHECKS
             if (args.Contains("--check-stack")) RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
 #endif
-            var app = new Application { ShutdownMode = ShutdownMode.OnMainWindowClose };
+            var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
             var paths = demo || shot ? Sample(testRoot) : Paths.Local();
+#if DESKZONES_CHECKS
+            if (shot && args[0]=="--check-licenses") Desktop.CheckConsent(paths);
+#endif
+            if (!shot && !LicenseCenter.Accept(paths.Home)) { app.Shutdown(); return; }
             var win = new Desktop(paths, demo || shot, shot, repaired);
+            app.MainWindow = win;
+            app.ShutdownMode = ShutdownMode.OnMainWindowClose;
             using var showEv = new EventWaitHandle(false, EventResetMode.AutoReset, demo || shot ? null : showPanel);
             ThreadPool.RegisterWaitForSingleObject(showEv, (_, _) => win.Dispatcher.InvokeAsync(win.Reveal), null, -1, false);
             app.Run(win);

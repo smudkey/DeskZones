@@ -118,12 +118,12 @@ sealed class Sheet : Window
             foreach (var glyph in Descendants<TextBlock>(captionButtons)) glyph.Foreground=B(Palette.Ink);
         WindowDesign.Finish(this);
     }
-    public Sheet(Window owner, string title, double w = 900, double h = 620)
+    public Sheet(Window? owner, string title, double w = 900, double h = 620)
     {
         Title = L("DeskZones   /   ") + title;
         if (owner is Desktop && Application.Current.Windows.OfType<Sheet>().FirstOrDefault(s => s.IsActive && s.IsVisible) is Sheet active)
             owner = active;
-        if (owner.IsVisible) { Owner = owner; WindowStartupLocation = WindowStartupLocation.CenterOwner; ShowInTaskbar = false; }
+        if (owner?.IsVisible == true) { Owner = owner; WindowStartupLocation = WindowStartupLocation.CenterOwner; ShowInTaskbar = false; }
         else { WindowStartupLocation = WindowStartupLocation.CenterScreen; ShowInTaskbar = true; }
         Width = Math.Min(w, SystemParameters.WorkArea.Width - 24); Height = Math.Min(h, SystemParameters.WorkArea.Height - 30);
         Background = B(Palette.Base); MinWidth = Math.Min(Width, 650); MinHeight = Math.Min(Height, 320);

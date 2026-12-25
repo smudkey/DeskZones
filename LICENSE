@@ -1,0 +1,33 @@
+DeskZones Source-Available License 1.0
+Copyright © 2026 smudkey. All rights reserved.
+
+This is a source-available license, not an OSI open source license.
+This license applies to the original DeskZones source, documentation and artwork
+in this distribution. Third-party components retain their own licenses and
+notices (see THIRD-PARTY-NOTICES.md). Use of the application is also governed
+by EULA.md. Mandatory rights under applicable law and rights granted directly
+by third-party licensors or by the hosting platform's terms are unaffected.
+
+You may view the source and, as an individual, copy, build, privately modify
+and run it solely for personal, non-commercial use, learning or research.
+Keep the copyright and license notices in your copies. You may share links to
+the official repository and releases. Nothing here restricts GitHub's built-in
+viewing or forking rights under its Terms of Service.
+
+All other uses require prior written permission from the rights holder.
+In particular, this license does not permit business or organizational
+deployment, paid services, sale, redistribution, repackaging, sublicensing,
+or publishing modified copies. No trademark rights are granted. A separate
+written agreement controls to the extent it grants additional rights.
+For licensing inquiries, contact smudkey via the official repository:
+https://github.com/smudkey/DeskZones/issues
+Do not include personal or confidential details in public issues.
+
+This permission ends upon breach. To the extent permitted by law, the work is
+provided "as is", without warranties of any kind, and the rights holder is not
+liable for damages arising from its use. Non-waivable rights are preserved.
+
+中文说明：个人可为非商业使用、学习或研究查看、复制、编译、私下修改和运行本项目，
+须保留许可和版权声明。商业用途、组织部署、转售、重新打包、再分发或公开修改版须
+事先取得书面授权。可分享官方链接，GitHub 条款允许的查看与站内派生不受限制。
+第三方组件各自的授权和法定权利不受影响。应用的具体使用条款见 EULA.md。

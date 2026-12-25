@@ -6,7 +6,8 @@ using System.Runtime.InteropServices;
 [assembly:System.Reflection.AssemblyTitle("DeskZones Icon Recovery")]
 [assembly:System.Reflection.AssemblyProduct("DeskZones")]
 [assembly:System.Reflection.AssemblyCompany("smudkey")]
-[assembly:System.Reflection.AssemblyVersion("1.4.36.0")]
+[assembly:System.Reflection.AssemblyCopyright("Copyright © 2026 smudkey")]
+[assembly:System.Reflection.AssemblyVersion("1.4.37.0")]
 namespace DeskZones
 {
     internal static class RecoveryTool
